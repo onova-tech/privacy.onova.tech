@@ -1,22 +1,33 @@
-/* Self-contained on purpose: a privacy page loads nothing from third parties. */
+/* Self-contained on purpose: a privacy page loads nothing from third parties. The look is onova.tech's: the logo's
+   navy parentheses and maroon n, and Bricolage Grotesque served from this site (fonts/OFL.txt). */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
-  --bg: #fbfbfe;
-  --surface: #f0f1f8;
-  --text: #1b1c22;
-  --muted: #4a4d5c;
-  --accent: #3d4fb8;
-  --rule: #d9dbe7;
+  --paper: #fafafd;
+  --ink: #000080;
+  --text: #1d1e45;
+  --muted: #545675;
+  --maroon: #800000;
+  --rule: #dcdcec;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121318;
-    --surface: #1d1f27;
-    --text: #e4e5ee;
-    --muted: #b3b6c6;
-    --accent: #aab6ff;
-    --rule: #33364a;
+    --paper: #0c0d2e;
+    --ink: #b0b1ff;
+    --text: #e6e6f5;
+    --muted: #a7a8c8;
+    --maroon: #ffa3a3;
+    --rule: #26285a;
   }
 }
 
@@ -26,58 +37,153 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--text);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font: 400 1.0625rem/1.65 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-main {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 2rem 16px 4rem;
+/* One column for reading, the bar and the foot aligned with it. */
+.wrap {
+  max-width: calc(46rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+a {
+  color: var(--maroon);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* The bar: the logo and the name, the page's languages on the right. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-weight: 680;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.logo-arcs {
+  fill: var(--ink);
+}
+
+.logo-n {
+  fill: var(--maroon);
 }
 
 nav.languages {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
+  margin-inline: -0.55rem;
 }
 
-nav.languages [aria-current] {
-  font-weight: 600;
-  color: var(--text);
+nav.languages a {
+  padding: 0.6rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
   text-decoration: none;
 }
 
-h1 {
-  font-size: 1.9rem;
-  line-height: 1.25;
-  margin: 0 0 0.25rem;
+nav.languages a:hover {
+  color: var(--ink);
 }
 
-h2 {
-  font-size: 1.2rem;
-  margin: 2.25rem 0 0.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+nav.languages a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline 2px var(--maroon);
+  text-underline-offset: 0.4em;
+}
+
+/* The text. */
+
+main {
+  padding-block: clamp(1.5rem, 5vw, 3rem) clamp(3rem, 8vw, 5rem);
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.25rem);
+  font-weight: 720;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .updated {
+  margin: 0 0 2.25rem;
   color: var(--muted);
-  margin: 0 0 1.5rem;
 }
 
+/* The policy in short, between the logo's parentheses. */
 .summary {
-  background: var(--surface);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) 1rem;
+  column-gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  margin: 0 0 1rem;
 }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 0.15em;
+.summary p {
+  margin: 0.5rem 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.arc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arc path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4px;
+}
+
+h2 {
+  margin: 2.5rem 0 0.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 660;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 ul {
@@ -85,11 +191,68 @@ ul {
 }
 
 li + li {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
-footer {
-  margin-top: 3rem;
+li::marker {
+  color: var(--maroon);
+}
+
+/* The index: each app with its icon and its policy's languages. */
+
+.app {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.app h2 {
+  margin: 0 0 0.35rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.app p {
+  margin: 0;
+}
+
+.app-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 23%;
+}
+
+ul.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.policy-links li + li {
+  margin-top: 0;
+}
+
+/* The foot. */
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 2rem 3rem;
+  /* A rule as wide as the text column above it, not the padded box. */
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
+}
+
+.bottom p {
+  margin: 0;
 }

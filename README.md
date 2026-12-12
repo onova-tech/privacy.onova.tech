@@ -8,13 +8,16 @@ https://privacy.onova.tech.
 | `polytools/` | PolyTools privacy policy (English); `pt-br/` and `es/` hold the translations. Keep all three in sync. The app's Settings → Privacy policy row opens this address. |
 | `pocket-tools/` | The old address, from before the app's rename (November 2026): each page forwards to its `polytools/` counterpart. GitHub Pages can't send real redirects, so these use a meta refresh and a canonical link. |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The Onova Tech logo as the site icon. The SVG is the source; the ICO (16, 32 and 48 px) and the 180 px PNG are drawn from it. |
+| `fonts/` | Bricolage Grotesque (latin, variable weight), served from here; SIL Open Font License in `fonts/OFL.txt`. |
+| `img/` | The apps' launcher icons, for the index. |
+| `style.css` | The look of https://onova.tech (the logo's navy and maroon, the same type), shared by every page. |
 | `app-ads.txt` | Authorized ad sellers for Onova Tech apps (AdMob, publisher `pub-3506335232902582`). |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `.nojekyll` | Serves the files as they are, without Jekyll. |
 
-The pages load nothing from third parties (no fonts, scripts or analytics).
+The pages load nothing from third parties (no outside fonts, scripts or analytics).
 
 AdMob looks for `app-ads.txt` at the root of the developer website named in each app's Play
-listing, checking that host and then the domain above it. Each listing's developer website must
-therefore be `https://privacy.onova.tech`. If the website later moves to `https://onova.tech`, the
-file has to move to the root of that site.
+listing, checking that host and then the domain above it. The developer website is
+`https://onova.tech` (repository `onova-tech/onova.tech`), which serves the same file at its root; the
+copy here covers a listing that names this host. Keep the two files the same.
